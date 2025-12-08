@@ -1,0 +1,291 @@
+<!-- Dashboard Layout -->
+<div class="dashboard-shell">
+  <div class="dashboard-row">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.sidebar-collapsed]="!sidebarOpen()">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="16" fill="url(#gradient)"/>
+            <path d="M12 10L20 16L12 22V10Z" fill="white"/>
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Logoipsum</span>
+        <button class="sidebar-toggle" (click)="toggleSidebar()" aria-label="Toggle Sidebar">
+          <i class="bi" [class.bi-chevron-left]="sidebarOpen()" [class.bi-chevron-right]="!sidebarOpen()"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav">
+        <a class="nav-item active">
+          <i class="bi bi-grid-fill"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item">
+          <i class="bi bi-bar-chart-fill"></i>
+          <span>Analitycs</span>
+        </a>
+        <a class="nav-item">
+          <i class="bi bi-wallet2"></i>
+          <span>My Wallet</span>
+        </a>
+        <a class="nav-item">
+          <i class="bi bi-person-circle"></i>
+          <span>Account</span>
+        </a>
+        <a class="nav-item">
+          <i class="bi bi-gear-fill"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Section -->
+      <div class="sidebar-bottom">
+        <a class="nav-item">
+          <i class="bi bi-shield-check"></i>
+          <span>Security</span>
+        </a>
+        <a class="nav-item">
+          <i class="bi bi-question-circle"></i>
+          <span>Help Center</span>
+        </a>
+        <div class="nav-item dark-mode-toggle">
+          <i class="bi bi-moon"></i>
+          <span>Dark Mode</span>
+          <label class="switch">
+            <input type="checkbox" [checked]="darkMode()" (change)="toggleDarkMode()">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile">
+        <div class="user-avatar">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e0d4f7'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%236c4cff' font-family='Arial' font-size='18' font-weight='bold'%3EI%3C/text%3E%3C/svg%3E" alt="User">
+        </div>
+        <div class="user-info">
+          <div class="user-name">Ismail bin mail</div>
+          <div class="user-role">UI Designer</div>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Search for anything..." [(ngModel)]="searchQuery">
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="cards">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-start">
+              <div class="card-icon icon-balance d-flex align-items-center justify-content-center">
+                <i class="bi bi-wallet2"></i>
+              </div>
+              <button class="card-menu">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Total Balance</div>
+              <div class="card-value">\$632,000</div>
+              <div class="card-change positive">+1.29%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-start">
+              <div class="card-icon icon-income d-flex align-items-center justify-content-center">
+                <i class="bi bi-arrow-down-circle"></i>
+              </div>
+              <button class="card-menu">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Total Income</div>
+              <div class="card-value">\$592,000</div>
+              <div class="card-change positive">+1.29%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-start">
+              <div class="card-icon icon-savings d-flex align-items-center justify-content-center">
+                <i class="bi bi-piggy-bank"></i>
+              </div>
+              <button class="card-menu">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Total Savings</div>
+              <div class="card-value">\$384,000</div>
+              <div class="card-change positive">+1.29%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-start">
+              <div class="card-icon icon-expenses d-flex align-items-center justify-content-center">
+                <i class="bi bi-credit-card"></i>
+              </div>
+              <button class="card-menu">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Total Expenses</div>
+              <div class="card-value">\$238,000</div>
+              <div class="card-change negative">-1.29%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="filter-row d-flex flex-column flex-lg-row gap-3 mb-4">
+        <div class="date-picker d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+          <label class="mb-0">From:</label>
+          <p-calendar [(ngModel)]="dateFrom" dateFormat="mm/dd/yy" [showIcon]="true" inputId="dateFrom"></p-calendar>
+        </div>
+        <div class="date-picker d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+          <label class="mb-0">To:</label>
+          <p-calendar [(ngModel)]="dateTo" dateFormat="mm/dd/yy" [showIcon]="true" inputId="dateTo"></p-calendar>
+        </div>
+        <div class="dropdown-filter flex-grow-1">
+          <p-dropdown 
+            [options]="categories" 
+            [(ngModel)]="selectedCategory" 
+            optionLabel="name" 
+            placeholder="Select Category"
+            [showClear]="false"
+            styleClass="w-100">
+          </p-dropdown>
+        </div>
+        <div class="dropdown-filter flex-grow-1">
+          <p-dropdown 
+            [options]="services" 
+            [(ngModel)]="selectedService" 
+            optionLabel="name" 
+            placeholder="Select Service"
+            [showClear]="false"
+            styleClass="w-100">
+          </p-dropdown>
+        </div>
+        <button class="btn-search" pButton label="Search" icon="pi pi-search"></button>
+      </div>
+
+      <!-- Analytics Section -->
+      <div class="row g-3 mb-4">
+        <!-- Bar Chart -->
+        <div class="col-12 col-xl-8">
+          <div class="charts section-card">
+            <div class="chart-header d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-3">
+              <h3 class="mb-0">Analytics</h3>
+              <div class="chart-legend d-flex gap-3">
+                <span class="legend-item d-flex align-items-center gap-2">
+                  <span class="legend-dot income"></span>
+                  Income
+                </span>
+                <span class="legend-item d-flex align-items-center gap-2">
+                  <span class="legend-dot outcome"></span>
+                  Outcome
+                </span>
+              </div>
+            </div>
+            <apx-chart
+              [series]="chartOptions.series"
+              [chart]="chartOptions.chart"
+              [plotOptions]="chartOptions.plotOptions"
+              [dataLabels]="chartOptions.dataLabels"
+              [stroke]="chartOptions.stroke"
+              [xaxis]="chartOptions.xaxis"
+              [yaxis]="chartOptions.yaxis"
+              [fill]="chartOptions.fill"
+              [legend]="chartOptions.legend">
+            </apx-chart>
+          </div>
+        </div>
+
+        <!-- Donut Chart -->
+        <div class="col-12 col-xl-4">
+          <div class="donut section-card">
+            <h3 class="mb-3">Revenue by Category</h3>
+            <apx-chart
+              [series]="donutOptions.series"
+              [chart]="donutOptions.chart"
+              [labels]="donutOptions.labels"
+              [colors]="donutOptions.colors"
+              [legend]="donutOptions.legend">
+            </apx-chart>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Report Table -->
+      <div class="transaction-section section-card">
+        <h3 class="mb-3">Transaction Report</h3>
+        <div class="table-responsive">
+          <table class="transaction-table table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (transaction of transactions; track transaction.id) {
+                <tr>
+                  <td>
+                    <div class="transaction-name d-flex align-items-center gap-2">
+                      <div class="transaction-icon d-flex align-items-center justify-content-center" [style.background]="transaction.color">
+                        {{ transaction.name.charAt(0) }}
+                      </div>
+                      {{ transaction.name }}
+                    </div>
+                  </td>
+                  <td>{{ transaction.date }}</td>
+                  <td class="amount">{{ transaction.amount }}</td>
+                  <td>
+                    <span class="status-badge" [class]="transaction.status.toLowerCase()">
+                      {{ transaction.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    </div>
+  </div>
+</div>
+
+<router-outlet />
